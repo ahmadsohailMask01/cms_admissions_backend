@@ -1,0 +1,30 @@
+from django.urls import path
+from . import views
+
+urlpatterns = [
+    path('login', views.login),
+    path('login_with_token', views.loginWithToken),
+    path('register_applicant', views.register_applicant),
+    # path('register_organization', views.register_organization),
+    path('get_user_info', views.get_user_info),
+    path('update_user_info', views.edit_user_info),
+    path('change_password', views.change_password),
+    path('logout', views.logout),
+    path('forgot_password', views.forgot_password),
+    path('add_admin_user' , views.addAdminUser),
+    path('get_admin_users' , views.getAdminUsers),
+    path('delete_admin_user/<int:id>' , views.deleteAdminUser),
+    path('update_admin_user' , views.updateAdminUser),
+    path('get_organization_info' , views.get_organization),
+    path('edit_organization_info' , views.edit_organization),
+    path('test', views.test_auth),
+    path('get_applicants_by_cnic', views.getApplicantsByCnic),
+    path('update_email_password', views.updateEmailPass),
+    path('forgot_password_verify', views.forgotPasswordVerify),
+    path('set_new_password',views.updatePass),
+    path('get_login_report', views.getFilteredAuthSessionByRoleId),
+    path('get_roles', views.getRoles),
+    # path('get_users_test', views.getAuthUsers),
+    path('validate_user_session', views.validateUserSession),
+    path('get_user_access_level', views.getUserAccessLevel),
+]

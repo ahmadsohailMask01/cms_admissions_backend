@@ -1,0 +1,17 @@
+include:
+  - project: 'pcsir/pcsir-devops'
+    ref: 'development'
+    file: '/.common-gitlab-ci.yml'
+
+variables:
+  CONTAINER_NAME: pcsir-admissions-backend
+  CONTAINER_PORTS: "5005:8000"
+  SERVER_IP: "10.3.3.86"
+  SERVER_PORT: "3289"
+  SERVER_USER: "root"
+
+build_and_push:
+  extends: .build_template
+
+deploy:
+  extends: .deploy_template

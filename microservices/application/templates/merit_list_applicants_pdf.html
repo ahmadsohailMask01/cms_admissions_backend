@@ -1,0 +1,344 @@
+{% load custom_filters %}  {# Load your custom template filters #}
+
+<!DOCTYPE html>
+<html>
+<head>
+    <style>
+        body { 
+            font-family: Arial, sans-serif; 
+            font-size: 12px; 
+            margin: 0; 
+            background-color:white;
+        }
+        
+        .container {
+            width: 100%;
+            background-color: white;
+        }
+        
+        .header { 
+            margin-bottom: 20px; 
+            text-align: center; 
+            font-weight: bold; 
+        }
+        
+        .bzu-label { 
+            font-size: 12px; 
+            font-weight: bold; 
+            color: black;
+        }
+        .bzu-label-2 { 
+            font-size: 15px; 
+            font-weight: bold; 
+            color: black;
+        }
+        
+        .department-info { 
+            text-align: center; 
+            font-style: italic;
+            color:black;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 0 auto;
+            font-size: 9px;
+            background-color: white;
+            color: black;
+        }
+        
+        th, td { 
+            border: 1px solid #333; 
+            padding: 6px; 
+            text-align: center; 
+            vertical-align: middle;
+            line-height: 1.2;
+        }
+        
+        th { 
+            font-weight: bold; 
+            font-size: 8px;
+            color: black;
+        }
+        
+        td {
+            font-size: 8px;
+        }
+        
+        .serial-col { width: 4%; }
+        .form-col { width: 6%; }
+        .name-col { width: 15%; }
+        
+        .student-name {
+            font-weight: bold;
+            margin-bottom: 2px;
+        }
+        
+        .father-name {
+            font-style: italic;
+            color: black;
+        }
+        
+        .marks-info {
+            font-weight: bold;
+            line-height: 1.1;
+        }
+        
+        .percentage {
+            color: #666;
+            font-size: 7px;
+        }
+        
+        .weightage-header {
+            font-size: 7px;
+            color: black;
+        }
+        
+        .instructions {
+            margin-top: 20px;
+            text-align: left;
+            font-size: 10px;
+            line-height: 1.4;
+        }
+        
+        .instructions li,
+        .instructions p {
+            line-height: 1.3;
+            margin: 5px 0;
+            padding: 0;
+        }
+        
+        .merit-100 {
+            background-color: white;
+            font-weight: bold;
+        }
+        
+        .merit-high {
+            background-color: white;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header Section -->
+        <div class="header">
+            <table style="width: 100%; border-collapse: collapse; border: none; margin-bottom: 10px;">
+                <tr>
+                    <td style="width: 20%; border: none;">
+                        <span class="bzu-label">Merit List # {{ header.list_number }}</span>
+                    </td>
+                    <td style="width: 60%; text-align: center; border: none;">
+                        <span class="bzu-label-2">Pakistan Council Of Scientific & Industrial Research, {{header.campus_name}}</span><br>
+                        <span class="bzu-label">{{ header.department_name }}</span><br>
+                        <span class="bzu-label">{{ header.merit_list_name }}</span>
+                    </td>
+                    {% if merit_template.last_date_show %}
+                    <td style="width: 20%; border: none;">
+                        <span class="bzu-label">Last Date</span><br>
+                        {% if header.last_date %}
+                        <span class="bzu-label">
+                            {{ header.last_date|date:"d-m-Y" }}
+                        </span>
+                        {% endif %}
+                    </td>
+                    {% endif %}
+                </tr>
+            </table>
+        </div>
+
+        <!-- Merit List Table -->
+        <table>
+            <thead>
+                <tr>
+                    <th rowspan="2" class="serial-col">No</th>
+                    {% if merit_template.is_form_no_show %}
+                    <th rowspan="2" class="form-col">Form No</th>
+                    {% endif %}
+                    
+                    {% if merit_template.is_student_name_show or merit_template.is_father_name_show %}
+                    <th rowspan="2" class="name-col">
+                        {% if merit_template.is_student_name_show %}Student Name{% endif %}
+                        {% if merit_template.is_student_name_show and merit_template.is_father_name_show %}<br>{% endif %}
+                        {% if merit_template.is_father_name_show %}Father Name{% endif %}
+                    </th>
+                    {% endif %}
+                    
+                    {% if merit_template.is_DOB_show or merit_template.is_age_show %}
+                    <th rowspan="2" class="dob-col">
+                        {% if merit_template.is_DOB_show %}DOB{% endif %}
+                        {% if merit_template.is_DOB_show and merit_template.is_age_show %}<br>{% endif %}
+                        {% if merit_template.is_age_show %}Age on ({{ header.campaign_last_date }}){% endif %}
+                    </th>
+                    {% endif %}
+                    
+                    {% for acad_type in academic_types %}
+                        {% if acad_type|lower == "matric" and merit_template.matric_marks_show %}
+                            <th class="marks-col">{{ acad_type|title }}<br>Obtain / Total</th>
+                        {% elif acad_type|lower == "inter" and merit_template.inter_marks_show %}
+                            <th class="marks-col">{{ acad_type|title }}<br>Obtain / Total</th>
+                        {% elif acad_type|lower == "bsc" and merit_template.bsc_marks_show %}
+                            <th class="marks-col">{{ acad_type|title }}<br>Obtain / Total</th>
+                        {% elif acad_type|lower == "bs" and merit_template.bs_marks_show %}
+                            <th class="marks-col">{{ acad_type|title }}<br>Obtain / Total</th>
+                        {% elif acad_type|lower == "ma" and merit_template.ma_marks_show %}
+                            <th class="marks-col">{{ acad_type|title }}<br>Obtain / Total</th>
+                        {% elif acad_type|lower == "mphil" and merit_template.mphil_marks_show %}
+                            <th class="marks-col">{{ acad_type|title }}<br>Obtain / Total</th>
+                        {% endif %}
+                    {% endfor %}
+                    
+                    {% if merit_template.test_marks_show %}
+                    <th class="test-col">Test<br>Obtain / Total</th> 
+                    {% endif %}
+                    
+                    {% if merit_template.hafiz_show %}
+                    <th rowspan="2" class="hafiz-col">Hafiz</th>
+                    {% endif %}
+                    
+                    {% if merit_template.merit_show %}
+                    <th rowspan="2" class="merit-col">Merit</th>
+                    {% endif %}
+                    
+                    {% if merit_template.remarks_show %}
+                    <th rowspan="2" class="remarks-col">Remarks</th>
+                    {% endif %}
+                    <th rowspan="2" class="status-col">Processing Fee Status</th>
+                </tr>
+                <tr>
+                    {% for acad_type in academic_types %}
+                        {% if acad_type|lower == "matric" and merit_template.matric_marks_show %}
+                            <th class="weightage-header">{{ campaign_criteria.matric_weights }}%</th>
+                        {% elif acad_type|lower == "inter" and merit_template.inter_marks_show %}
+                            <th class="weightage-header">{{ campaign_criteria.inter_weights }}%</th>
+                        {% elif acad_type|lower == "bsc" and merit_template.bsc_marks_show %}
+                            <th class="weightage-header">{{ campaign_criteria.bsc_weights }}%</th>
+                        {% elif acad_type|lower == "bs" and merit_template.bs_marks_show %}
+                            <th class="weightage-header">{{ campaign_criteria.bs_weights }}%</th>
+                        {% elif acad_type|lower == "ma" and merit_template.ma_marks_show %}
+                            <th class="weightage-header">{{ campaign_criteria.ma_weights }}%</th>
+                        {% elif acad_type|lower == "mphil" and merit_template.mphil_marks_show %}
+                            <th class="weightage-header">{{ campaign_criteria.mphil_weights }}%</th>
+                        {% endif %}
+                    {% endfor %}
+                    
+                    {% if merit_template.test_marks_show %}
+                    <th class="weightage-header">{{ campaign_criteria.test_weights }}%</th>
+                    {% endif %}
+                </tr>
+            </thead>
+            <tbody>
+                {% for applicant in applicants_data %}
+                <tr>
+                    <td>{{ forloop.counter }}</td>
+                    
+                    {% if merit_template.is_form_no_show %}
+                    <td>{{ applicant.form_no }}</td>
+                    {% endif %}
+                    
+                    {% if merit_template.is_student_name_show or merit_template.is_father_name_show %}
+                    <td>
+                        {% if merit_template.is_student_name_show %}
+                        <div class="student-name">{{ applicant.student_name }}</div>
+                        {% endif %}
+                        {% if merit_template.is_father_name_show %}
+                        <div class="father-name">{{ applicant.father_name }}</div>
+                        {% endif %}
+                    </td>
+                    {% endif %}
+                    
+                    {% if merit_template.is_DOB_show or merit_template.is_age_show %}
+                    <td>
+                        {% if merit_template.is_DOB_show %}{{ applicant.dob }}{% endif %}
+                        {% if merit_template.is_DOB_show and merit_template.is_age_show %}<br>{% endif %}
+                        {% if merit_template.is_age_show %}{{ applicant.age_on }}{% endif %}
+                    </td>
+                    {% endif %}
+
+                    {# Academic marks #}
+                    {% for acad_type in academic_types %}
+                        {% with obtain_key=acad_type|lower|add:"_obtain_marks" total_key=acad_type|lower|add:"_total_marks" percent_key=acad_type|lower|add:"_percentage" %}
+                            {% if acad_type|lower == "matric" and merit_template.matric_marks_show %}
+                                <td class="marks-info">
+                                    {{ applicant|get_item:obtain_key }}/{{ applicant|get_item:total_key }}
+                                    {% if merit_template.matric_score_show %}
+                                    <br><span class="percentage">{{ applicant|get_item:percent_key|floatformat:2 }}%</span>
+                                    {% endif %}
+                                </td>
+                            {% elif acad_type|lower == "inter" and merit_template.inter_marks_show %}
+                                <td class="marks-info">
+                                    {{ applicant|get_item:obtain_key }}/{{ applicant|get_item:total_key }}
+                                    {% if merit_template.inter_score_show %}
+                                    <br><span class="percentage">{{ applicant|get_item:percent_key|floatformat:2 }}%</span>
+                                    {% endif %}
+                                </td>
+                            {% elif acad_type|lower == "bsc" and merit_template.bsc_marks_show %}
+                                <td class="marks-info">
+                                    {{ applicant|get_item:obtain_key }}/{{ applicant|get_item:total_key }}
+                                    {% if merit_template.bsc_score_show %}
+                                    <br><span class="percentage">{{ applicant|get_item:percent_key|floatformat:2 }}%</span>
+                                    {% endif %}
+                                </td>
+                            {% elif acad_type|lower == "bs" and merit_template.bs_marks_show %}
+                                <td class="marks-info">
+                                    {{ applicant|get_item:obtain_key }}/{{ applicant|get_item:total_key }}
+                                    {% if merit_template.bs_score_show %}
+                                    <br><span class="percentage">{{ applicant|get_item:percent_key|floatformat:2 }}%</span>
+                                    {% endif %}
+                                </td>
+                            {% elif acad_type|lower == "ma" and merit_template.ma_marks_show %}
+                                <td class="marks-info">
+                                    {{ applicant|get_item:obtain_key }}/{{ applicant|get_item:total_key }}
+                                    {% if merit_template.ma_score_show %}
+                                    <br><span class="percentage">{{ applicant|get_item:percent_key|floatformat:2 }}%</span>
+                                    {% endif %}
+                                </td>
+                            {% elif acad_type|lower == "mphil" and merit_template.mphil_marks_show %}
+                                <td class="marks-info">
+                                    {{ applicant|get_item:obtain_key }}/{{ applicant|get_item:total_key }}
+                                    {% if merit_template.mphil_score_show %}
+                                    <br><span class="percentage">{{ applicant|get_item:percent_key|floatformat:2 }}%</span>
+                                    {% endif %}
+                                </td>
+                            {% endif %}
+                        {% endwith %}
+                    {% endfor %}
+                    
+                    {% if merit_template.test_marks_show %}
+                    <td class="marks-info">
+                        {{ applicant.test_obtain_marks }}/{{ applicant.test_total_marks }}
+                        {% if merit_template.test_score_show %}
+                        <br><span class="percentage">{{ applicant.test_score|floatformat:2 }}%</span>
+                        {% endif %}
+                    </td>
+                    {% endif %}
+                    
+                    {% if merit_template.hafiz_show %}
+                    <td>{{ applicant.hafiz|default:"-" }}</td>
+                    {% endif %}
+                    
+                    {% if merit_template.merit_show %}
+                    <td class="{% if applicant.aggregate == 100 %}merit-100{% elif applicant.aggregate >= 95 %}merit-high{% endif %}">
+                        {{ applicant.aggregate|floatformat:2 }}
+                    </td>
+                    {% endif %}
+                    
+                    {% if merit_template.remarks_show %}
+                    <td>-</td>
+                    {% endif %}
+                    <td>
+                        <div style="color:red;">
+                            {{ applicant.is_paid|yesno:"Paid,Unpaid" }}
+                        </div>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+        
+        <div class="instructions">
+            {{ description|safe }}
+        </div>
+    </div>
+</body>
+</html>

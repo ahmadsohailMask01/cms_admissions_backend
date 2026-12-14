@@ -1,0 +1,37 @@
+from django.urls import path
+from . import views
+
+urlpatterns = [
+    path('get_application/<int:application_id>', views.getApplicationByID),
+    path('get_application_admin/<int:application_id>', views.getApplicationByIDAdmin),
+    path('get_degrees_in_campaign/<int:application_id>', views.getDegreesinCampaign),
+    path('get_degrees_in_campaign_v2/<int:application_id>', views.getDegreesinCampaign),
+    path('get_previous_subjects', views.getPreviousSubjects),
+    path('get_previous_universities', views.getPreviousUniversities),
+    path('get_previous_programs', views.getPreviousPrograms),
+    path('add_previous_program', views.addPreviousProgram),
+    path('update_previous_program', views.updatePreviousProgram),
+    path('delete_previous_program/<int:program_id>', views.deletePreviousProgram),
+    path('get_previous_program_levels', views.getPreviousProgramLevels),
+    path('add_previous_program_level', views.addPreviousProgramLevel),
+    path('update_previous_program_level', views.updatePreviousProgramLevel),
+    path('delete_previous_program_level/<int:level_id>', views.deletePreviousProgramLevel),
+    path('edit_academics_admin', views.editAcademicsAdmin),
+    path('get_states', views.getStates),
+    path('get_cities_by_state/<state_name>', views.getCitiesByState),
+    path('get_instructors', views.getInstructors),
+    # path('submit', views.submitApplicationForm),
+    path('submit_v2', views.submitApplicationFormV2),
+    path('check_is_test/<int:application_id>', views.checkIsTest),
+    path('add_affiliate_applicant', views.addAffiliateApplicant),
+    path('upload_affiliate_applicant', views.addAffiliateApplicants),
+    path('entry_test_details/<int:application_id>',views.entryTestSlipDetails),
+    path('get_application_by_cnic_or_id',views.getApplicationbyCampaignCnicOrId),
+    path('submit_basic_info_correction',views.submitBasicInfoCorrection),
+    path('submit_academics_correction',views.submitAcademicsCorrection),
+    path('submit_program_correction',views.submitProgramCorrection),
+    path('submit_test_correction',views.submitTestCorrection),
+    path('get_application_logs/<int:application_id>',views.getApplicationLogs),
+    # path('resubmit', views.reSubmitApplicationForm)
+    # path('test_is_base64', views.testIsBase64),
+]
